@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 24px;
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+    h2 {
+      margin-bottom: 15px;
+    }
+    .qr {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Enter Payment Amount</h2>
+    <input type="number" id="amount" placeholder="Amount ($)" required>
+    <button onclick="payNow()">Pay Now</button>
+<h3>Scan to Pay</h3>
+<img src="qrcode.png" alt="Payment QR Code" style="width:200px;"/>
+
+    
+    </div>
+  </div>
+
+  <script>
+    function payNow() {
+      let amount = document.getElementById("amount").value;
+      if(amount === "" || amount <= 0) {
+        alert("Please enter a valid amount");
+      } else {
+        alert("Payment of $" + amount + " submitted (demo)");
+      }
+    }
+  </script>
+</body>
+</html>
